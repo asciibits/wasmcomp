@@ -22,7 +22,7 @@
   ;;
   ;; "zoom low": both $low and $high are in the bottom half of i32 values
   ;; (i.e. their leading bit is a 0). In this case, both values are doubled,
-  ;; and we record a "zoom_low". Note: because the values are alread <= 2^31,
+  ;; and we record a "zoom_low". Note: because the values are already < 2^31,
   ;; doubling their values keeps them within the i32 range.
   ;;
   ;; "zoom high": both $low and $high are in the top half of i32 values (i.e.

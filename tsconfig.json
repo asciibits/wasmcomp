@@ -1,5 +1,4 @@
 {
-  "extends": "./node_modules/ts-node/node16/tsconfig.json",
   "compilerOptions": {
     "target": "esnext",
     "lib": ["DOM", "WebWorker"],
@@ -7,6 +6,7 @@
     "moduleResolution": "nodenext",
     "allowJs": true,
     "inlineSourceMap": true,
+    "rootDir": "./src",
     "outDir": "./lib",
     "isolatedModules": true,
     "esModuleInterop": true,

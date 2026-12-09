@@ -262,7 +262,7 @@ suite('Arithmetic Coder', () => {
       assert.equal(scratchIdx, 0n);
       assert.equal(danglingIdx, 0n);
       assert.equal(low, 0);
-      assert.equal(high, 0xffffffff|0);
+      assert.equal(high, 0xffffffff | 0);
       assert.equal(resultCount, 0n);
       assert.deepEqual(result, 0n);
     });

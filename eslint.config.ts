@@ -1,6 +1,5 @@
 import js from '@eslint/js';
 import globals from 'globals';
-import tseslint from 'typescript-eslint';
 import json from '@eslint/json';
 import {defineConfig} from 'eslint/config';
 
@@ -129,7 +128,6 @@ export default defineConfig([
       'yield-star-spacing': [2, 'after'],
     },
   },
-  tseslint.configs.recommended,
   {
     files: ['**/*.json'],
     plugins: {json},
