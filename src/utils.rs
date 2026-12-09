@@ -129,7 +129,7 @@ impl Range {
     ///
     /// First, note that a "zoom high" emits a '1', and undergoes a "(x-2^31)*2" The bit-pattern starts
     /// as: 0b1xx..xxx. The high bit is a '1' since it is
-    /// >= 2^31. Subtracting 2^31 effectively clears that high bit, and the "*2" shifts the remainder to
+    /// \>= 2^31. Subtracting 2^31 effectively clears that high bit, and the "*2" shifts the remainder to
     /// the left leaving: 0bxx..xxx0. Which can be viewed as "left shift, emit the bit falling off the
     /// left"
     ///
@@ -169,7 +169,7 @@ impl Range {
     /// masked_xor = low & xor = 0b00011001..
     ///
     /// This represents a bit pattern where $low has a 1 AND $high has a 0. For the first ($outer_zooms
-    /// + 1) bits, we know that the $masked_xor will be zero (For the first $outer_zooms bits, the bits
+    /// \+ 1) bits, we know that the $masked_xor will be zero (For the first $outer_zooms bits, the bits
     /// match so the $xor will be 0, and for the following bit $low will be 0). After that, every
     /// consecutive 1 bit is a valid mid-zoom.
     ///
@@ -333,7 +333,7 @@ impl Scratch {
     }
 
     #[cfg_attr(target_family = "wasm", inline(always))]
-    pub fn apply_decode_zoom(&mut self, zoom_result: &ZoomResult) -> EncodeResult {
+    pub fn apply_decode_zoom(&mut self, _zoom_result: &ZoomResult) -> EncodeResult {
         panic!()
     }
 }
@@ -391,7 +391,7 @@ mod tests {
     }
     fn scratch(scratch: u64, scratch_idx: u32, dangling_idx: u32) -> Scratch {
         Scratch {
-            scratch: scratch as u64,
+            scratch,
             scratch_idx,
             dangling_idx,
         }

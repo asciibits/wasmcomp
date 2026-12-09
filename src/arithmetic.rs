@@ -90,7 +90,7 @@ impl Encoder {
             } else {
                 self.range.low = mid;
             }
-            return Result::Ok(self.encode_range());
+            Result::Ok(self.encode_range())
         } else {
             if bit {
                 return Err(EncodeError::BitSetWithProbabilityZero);
@@ -136,7 +136,7 @@ impl Encoder {
         } else {
             self.range.low = mid;
         }
-        return Ok(self.encode_range());
+        Ok(self.encode_range())
     }
 
     #[cfg_attr(target_family = "wasm", inline(always))]
@@ -171,7 +171,13 @@ impl Encoder {
         } else {
             self.range.low = mid;
         }
-        return Ok(self.encode_range());
+        Ok(self.encode_range())
+    }
+}
+
+impl Default for Encoder {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -196,9 +202,15 @@ impl Decoder {
     // }
 
     #[cfg_attr(target_family = "wasm", inline(always))]
-    pub fn decode_bit(&mut self, p: u32) -> Result<EncodeResult, EncodeError> {
+    pub fn decode_bit(&mut self, _p: u32) -> Result<EncodeResult, EncodeError> {
         // TODO: implement
         Err(EncodeError::BitSetWithProbabilityZero)
+    }
+}
+
+impl Default for Decoder {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
