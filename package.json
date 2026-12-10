@@ -19,30 +19,26 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@eslint/json": "^2.1.2",
     "@types/node": "^26.6.11",
     "binaryen": "^132.0.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.15.0",
     "html-minifier-terser": "^7.2.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wabt": "^1.0.39"
   },
   "author": "asciibits",
   "type": "module",
-  "main": "index.js",
+  "main": "lib/wasmcomp.js",
   "scripts": {
     "build": "./build.sh",
     "ibuild": "find ./src | entr -s 'npm run build'",
     "test": "tsx --test",
     "itest": "find ./tests ./lib | entr -s 'tsx --test --test-reporter dot'",
-    "clean": "rm -rf ./lib/*",
-    "prettier-format": "prettier --config .prettierrc '**/*.ts' '**/*.html' '**/*.css' --write",
+    "clean": "rm -rf ./lib/* ./dist/*",
+    "prettier-check": "prettier --config .prettierrc --no-error-on-unmatched-pattern '**/*.ts' '**/*.html' '**/*.css' --check",
+    "prettier-format": "prettier --config .prettierrc --no-error-on-unmatched-pattern '**/*.ts' '**/*.html' '**/*.css' --write",
     "dist": "./dist.sh"
   },
   "allowScripts": {

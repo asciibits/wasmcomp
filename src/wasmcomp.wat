@@ -1,7 +1,7 @@
 (module
-  ;; IMPORT(utils.wat)
   (func $not32 (import "utils" "_not32") (param i32) (result i32))
   (func $neg32 (import "utils" "_neg32") (param i32) (result i32))
+  ;; DEBUG_START
   (func $log1 (import "utils" "_log1") (param i32))
   (func $log2 (import "utils" "_log2") (param i32 i32) (result i32))
   (func $log3 (import "utils" "_log3") (param i32 i32 i32) (result i32 i32))
@@ -10,7 +10,7 @@
     (result i32 i32 i32)
   )
   (func $ilog3 (import "utils" "log3") (param i32 i32 i32))
-  ;; IMPORT_END
+  ;; DEBUG_END
 
   ;; Calculate the number of times we can "zoom" into a windowed region.
   ;;

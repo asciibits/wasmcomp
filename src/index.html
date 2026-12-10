@@ -3,10 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World</title>
-    <script type="module" src="index.js"></script>
+    <title>wasmcomp</title>
   </head>
   <body>
-    <h1>Hello World</h1>
+    <h1>wasmcomp</h1>
+    <pre id="status">Loading...</pre>
+    <script type="module">
+      import {loadWasmComp} from './wasmcomp.js';
+
+      const status = document.getElementById('status');
+      try {
+        const wasmcomp = await loadWasmComp();
+        const [outer, mid] = wasmcomp._zoom(0x40000000, 0x80000000);
+        status.textContent = `Loaded wasmcomp (_zoom test: outer=${outer}, mid=${mid})`;
+      } catch (err) {
+        status.textContent = `Failed to load wasmcomp: ${err}`;
+        console.error(err);
+      }
+    </script>
   </body>
 </html>

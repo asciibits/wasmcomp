@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "lib": ["DOM", "WebWorker"],
+    "lib": ["ESNext", "DOM", "WebWorker"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "allowJs": true,

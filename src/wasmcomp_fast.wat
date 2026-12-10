@@ -1,7 +1,5 @@
 (module
-  ;; IMPORT(utils.wat)
   (func $not32 (import "utils" "_not32") (param i32) (result i32))
-  ;; IMPORT_END
 
   ;; Encode a range. This is the fundamental unit of work for the arithmetic
   ;; encoding.

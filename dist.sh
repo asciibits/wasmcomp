@@ -1,13 +1,24 @@
 #!/bin/bash
+set -euo pipefail
 
-mkdir -p dist
-npx tsc
-# Alternate:
-#   npx -p wabt wat2wasm src/wasmcomp.wat -o lib/wasmcomp.wasm
-sed -r '/DEBUG_START/{:b;N;s/DEBUG_END//;T b;d}' ./src/wasmcomp.wat > ./dist/stripped.wat
-npx wasm-as --enable-simd --enable-multivalue --enable-nontrapping-float-to-int ./dist/stripped.wat -o ./dist/wasmcomp_std.wasm
-npx wasm-opt --enable-simd --enable-multivalue --enable-nontrapping-float-to-int -O3 ./dist/wasmcomp_std.wasm -o ./dist/wasmcomp.wasm
-rm ./dist/stripped.wat ./dist/wasmcomp_std.wasm
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+echo "Building dist..." >&2
+rm -rf ./dist
+mkdir -p ./dist
+npx tsc --noEmit
+
+sed '/DEBUG_START/,/DEBUG_END/d' ./src/utils.wat > "$TMP_DIR/utils.wat"
+sed '/DEBUG_START/,/DEBUG_END/d' ./src/wasmcomp.wat > "$TMP_DIR/wasmcomp.wat"
+npx wat2wasm --enable-all "$TMP_DIR/utils.wat" -o "$TMP_DIR/utils.wasm"
+npx wat2wasm --enable-all "$TMP_DIR/wasmcomp.wat" -o "$TMP_DIR/wasmcomp.wasm"
+npx wasm-merge -all --disable-compact-imports \
+  "$TMP_DIR/utils.wasm" utils \
+  "$TMP_DIR/wasmcomp.wasm" wasmcomp \
+  -o "$TMP_DIR/merged.wasm"
+npx wasm-opt -O3 -all --disable-compact-imports "$TMP_DIR/merged.wasm" -o ./dist/wasmcomp.wasm
+
 npx esbuild ./src/wasmcomp.ts --bundle --splitting --minify --format=esm --outdir=dist
 npx html-minifier-terser --collapse-whitespace --remove-comments --minify-js true ./src/index.html -o ./dist/index.html
-cp src/index.html dist/
+echo "Done." >&2
